@@ -1,0 +1,70 @@
+---
+title: "MakeFigureSI2B/C/D"
+author: "Sun Jiayi"
+date: "2025-10-11"
+output: html_document
+---
+
+
+```{r}
+#B\C\D
+library(tidyverse)
+library(readxl)
+
+data <- read_excel("C:/Users/86182/Desktop/replication/data/Individual.xls", sheet = "Sheet1")
+
+filtered_data <- data %>% 
+  filter(!is.na(year))  
+save_bar_plot <- function(x_var, fill_var, title, filename) {
+
+  colors <- switch(
+    fill_var,
+    "gender" = c("#4E79A7", "#F28E2B"),      
+  "edu" = c("#E8DC6C", "#F4A63A", "#DF562C"), 
+  "Hukou" = c("#4E79A7",  "#DF562C"),        
+    rainbow(length(unique(filtered_data[[fill_var]])))  
+  )
+  
+  plot <- ggplot(filtered_data, aes(x = factor(.data[[x_var]]), fill = factor(.data[[fill_var]]))) +
+    geom_bar(position = position_dodge(preserve = "single"), width = 0.7, alpha = 0.5) +  
+    scale_y_continuous(expand = expansion(mult = c(0, 0.1))) +
+    labs(title = title, x = "Year", y = "Sample Quantity") +
+    theme_minimal() +
+    theme(
+      plot.background = element_rect(fill = "white", color = "white", size = 1),
+      panel.background = element_rect(fill = "white"),
+      panel.grid.major = element_line(color = "gray90", size = 0.5),
+      panel.grid.minor = element_line(color = "gray95", size = 0.25),
+      axis.title = element_text(size = 14, face = "bold"),
+      axis.text = element_text(size = 12, color = "black"),
+      axis.line = element_line(color = "black", size = 0.8),
+      axis.ticks = element_line(color = "black", size = 0.8),
+      legend.background = element_rect(fill = "white", color = "gray80", size = 0.5),
+      legend.key.size = unit(0.8, "cm"),
+      legend.title = element_text(size = 12, face = "bold"),
+      legend.text = element_text(size = 9),
+      legend.position = c(0.9, 0.9),  
+      legend.justification = c("right", "top"), 
+      legend.box.just = "right",
+      plot.title = element_text(size = 16, face = "bold", hjust = 0.5, margin = margin(b = 10))
+    ) +
+    scale_fill_manual(values = colors, drop = TRUE)
+  
+  ggsave(filename, plot, width = 12, height = 8, dpi = 300)
+  cat(paste("已保存图表：", filename, "\n"))
+  return(plot)
+}
+
+gender_plot <- save_bar_plot("year", "gender", 
+                            "The distribution of gender in the survey sample", 
+                            "Figure2B.png")
+
+edu_plot <- save_bar_plot("year", "edu", 
+                         "The education distribution of the survey sample", 
+                         "Figure2C.png")
+
+hukou_plot <- save_bar_plot("year", "Hukou", 
+                           "The Hukou distribution of the survey sample", 
+                           "Figure2D.png")
+```
+

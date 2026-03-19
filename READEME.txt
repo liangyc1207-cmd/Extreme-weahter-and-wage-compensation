@@ -1,0 +1,115 @@
+Variable Name           Variable Label
+province                     Province/Autonomous Region/Municipality Code
+citycode                     City/Prefecture/League/Autonomous Prefecture Code
+county                        District/County Code
+year                            Year
+city                             City/Prefecture/League/Autonomous Prefecture Name
+below0_10                  The number of days when the temperature below 0°C during the 10 years
+bt0_5_10                     The number of days when the temperature ranged from 0-5°C during the ten years
+bt5_10_10                   The number of days when the temperature ranged from 5-10°C during the ten years
+bt10_15_10                 The number of days when the temperature ranged from 10-15°C during the ten years
+bt15_20_10                 The number of days when the temperature ranged from 15-20°C during the ten years
+bt20_25_10                 The number of days when the temperature ranged from 20-25°C during the ten years
+bt25_30_10                 The number of days when the temperature ranged from 25-30°C during the ten years
+above30_10                The number of days when the temperature above 30°C during the ten years
+sun_front10                Average sunshine duration over ten years
+humidity_front10        Average humidity over ten years
+pressure_front10        Average pressure over ten years
+rain_front10                Average rainfall over ten years
+wind_front10              Average wind speed over ten years
+district                        Region Grouping Variable
+GDP_rate_2                 Share of Secondary Industry in GDP of the Whole City
+GDP_rate_3                 Share of Tertiary Industry in GDP of the Whole City
+book                           Collection of Public Library Books of the Whole City (1,000 volumes)
+doctor                         Number of Licensed (Assistant) Doctors of the Whole City
+industrywater              Industrial Wastewater Discharge of the Whole City (10,000 tons)
+so2                              Industrial Sulfur Dioxide Emissions of the Whole City (tons)
+dust                            Industrial Smoke and Dust Emissions of the Whole City (tons)
+greenground              Green Area of Municipal District (hectares)
+GDP_capital                Per Capita GDP of the Whole City (CNY) 
+consume                     Total retail sales of consumer goods
+elec_year                     Annual electricity consumption in urban districts
+elec_industry               Total industrial electricity consumption
+province_birth             Birthplace Province/Autonomous Region/Municipality Code
+city_birth                     Birthplace City/Prefecture/League/Autonomous Prefecture Code   
+below0_10_birth          The number of days when the temperature below 0°C during the 10 years in the birthplace
+bt0_5_10_birth             The number of days when the temperature ranged from 0-5°C during the ten years in the birthplace
+bt5_10_10_birth           The number of days when the temperature ranged from 5-10°C during the ten years in the birthplace
+bt10_15_10_birth         The number of days when the temperature ranged from 10-15°C during the ten years in the birthplace
+bt15_20_10_birth         The number of days when the temperature ranged from 15-20°C during the ten years in the birthplace
+bt20_25_10_birth         The number of days when the temperature ranged from 20-25°C during the ten years in the birthplace
+bt25_30_10_birth         The number of days when the temperature ranged from 25-30°C during the ten years in the birthplace
+above30_10_birth        The number of days when the temperature above 30°C during the ten years in the birthplace
+change_below5           Difference in Number of Days Below 5°C Between Birthplace and Residence Over Ten Years
+change_above25         Difference in Number of Days Above 25°C Between Birthplace and Residence Over Ten Years  
+hotward                      Whether Migrated to a Warmer Place
+coldward                     Whether Migrated to a Colder Place
+below5_rob                 The number of days when the temperature below 5°C during the 10 years
+bt5_7half_rob              The number of days when the temperature ranged from 5-7.5°C during the ten years 
+bt7half_10_rob            The number of days when the temperature ranged from 7.5-10°C during the ten years
+bt10_12half_rob          The number of days when the temperature ranged from 10-12.5°C during the ten years
+bt12half_15_rob          The number of days when the temperature ranged from 12.5-15°C during the ten years
+bt15_17half_rob          The number of days when the temperature ranged from 15-17.5°C during the ten years
+bt17half_20_rob          The number of days when the temperature ranged from 17.5-20°C during the ten years 
+bt20_22half_rob          The number of days when the temperature ranged from 20-22.5°C during the ten years
+bt22half_25_rob          The number of days when the temperature ranged from 22.5-25°C during the ten years
+above25_rob               The number of days when the temperature above 25°C during the ten years
+GDP_capital_lag          Per Capita GDP of the Whole City (CNY)(lagged by one year)  
+consume_lag              Total Retail Sales of Consumer Goods of the Whole City (10,000 CNY)(lagged by one year)   
+elec_year_lag              Total Annual Electricity Consumption of Municipal District (10,000 kWh)(lagged by one year)    
+elec_industry_lag         Industrial Electricity Consumption of the Whole City (10,000 kWh)(lagged by one year)  
+GDP_rate_2_lag           Share of Secondary Industry in GDP of the Whole City(lagged by one year)    
+book_lag                     Collection of Public Library Books of the Whole City (1,000 volumes)(lagged by one year)  
+doctor_lag                   Number of Licensed (Assistant) Doctors of the Whole City (lagged by one year)  
+industrywater_lag        Industrial Wastewater Discharge of the Whole City (10,000 tons) (lagged by one year)   
+so2_lag                        Industrial Sulfur Dioxide Emissions of the Whole City (tons) (lagged by one year)  
+dust_lag                      Industrial Smoke and Dust Emissions of the Whole City (tons) (lagged by one year)   
+greenground_lag        Green Area of Municipal District (hectares) (lagged by one year)  
+
+IID                               Labor Force Individual Questionnaire ID (Household Questionnaire ID plus Family Member Code)
+age                              Respondent's Age
+gender                        Respondent's Gender
+Hukou                         Type of Household Registration (Hukou) of the Respondent
+income_year               Annual Income of the Respondent
+edu                              Educational Level of the Respondent
+elec_household          Electricity Availability in the Household During the Past Year
+elec_consume             Average Monthly Household Electricity Consumption (in kWh) During the Past Year
+type                             Type of Housing the Household Currently Lives In
+square_build               Floor Area of Self-Built Housing (in square meters)
+price_build                  Current Market Value of Self-Built Housing (in RMB)
+square_buy                  Floor Area of Purchased Housing (in square meters)
+price_buy                    Current Market Value of Purchased Housing (in RMB)
+square_share               Floor Area of Joint-Ownership Housing (with Employer) (in square meters)
+price_share                  Current Market Value of Joint-Ownership Housing (with Employer) (in RMB)
+square_rent                 Floor Area of Rented Housing (in square meters)
+price_rent                    Annual Rent for the Previous Year (in RMB)
+tapwater                      Availability of Tap Water in Current Residence
+kitchen                        Availability of Indoor Kitchen in Current Residence
+showerroom                Availability of Indoor Shower Room in Current Residence
+bathroom                    Availability of Indoor Toilet in Current Residence
+livingroom                  Does the House Have a Living Room
+bedroom                     Does the House Have a Bedroom
+study                           Does the House Have a Study
+owner                          Whether the Housing Is Rented
+square                         Floor Area of Housing (in square meters)
+price_build_tr              Current Market Value of Self-Built Housing (in RMB, Winsorized)
+price_buy_tr                Current Market Value of Purchased Housing (in RMB, Winsorized)
+price_share_tr             Current Market Value of Joint-Ownership Housing (with Employer) (in RMB, Winsorized)
+price_rent_tr                Annual Rent for the Previous Year (in RMB, Winsorized)
+price                            Annual Housing Cost of the Respondent (in RMB)
+income_year_tr           Annual Income of the Respondent (Winsorized)
+room                           Number of Rooms in the Respondent's Current Residence
+lnh                               Log of Annual Housing Cost of the Respondent 
+city_year                     City Grouping Variable
+__hdfe1__                    The city by year specific fixed effect
+betaq                          Predicted Dwelling characteristics
+h                                 Predicted Annual Housing Cost of the Respondent (in RMB) 
+theta                           Individual-level fraction of housing expenditure
+hdfe                            The city by year specific fixed effect（retain __hdfe1__ for robustness checks）
+realincome_year          Nominal income adjusted by housing price
+
+Note: Some of the above variables are based on the CLDS survey data used in this study. Due to data privacy regulations, we don't have permission to share this sata. It will not be included in the final submitted dataset. The code using to process the results are provided in script file.
+         The calculation of the housing price index directly involves data from the CLDS dataset. For specific methods, please refer to the methods section of the main text.
+
+Data Availability:
+Data used in this paper is from the China Labor-force Dynamics Survey (CLDS) by the Center for Social Science Survey at Sun Yat-sen University in Guangzhou, China. The opinions are the authors’ alone. Please refer to http://css.sysu.edu.cn for more information about the CLDS data. 

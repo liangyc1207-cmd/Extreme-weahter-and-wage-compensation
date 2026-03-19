@@ -1,0 +1,731 @@
+\documentclass[11pt]{article}
+
+    \usepackage[breakable]{tcolorbox}
+    \usepackage{parskip} % Stop auto-indenting (to mimic markdown behaviour)
+    
+    \usepackage{iftex}
+    \ifPDFTeX
+    	\usepackage[T1]{fontenc}
+    	\usepackage{mathpazo}
+    \else
+    	\usepackage{fontspec}
+    \fi
+
+    % Basic figure setup, for now with no caption control since it's done
+    % automatically by Pandoc (which extracts ![](path) syntax from Markdown).
+    \usepackage{graphicx}
+    % Maintain compatibility with old templates. Remove in nbconvert 6.0
+    \let\Oldincludegraphics\includegraphics
+    % Ensure that by default, figures have no caption (until we provide a
+    % proper Figure object with a Caption API and a way to capture that
+    % in the conversion process - todo).
+    \usepackage{caption}
+    \DeclareCaptionFormat{nocaption}{}
+    \captionsetup{format=nocaption,aboveskip=0pt,belowskip=0pt}
+
+    \usepackage{float}
+    \floatplacement{figure}{H} % forces figures to be placed at the correct location
+    \usepackage{xcolor} % Allow colors to be defined
+    \usepackage{enumerate} % Needed for markdown enumerations to work
+    \usepackage{geometry} % Used to adjust the document margins
+    \usepackage{amsmath} % Equations
+    \usepackage{amssymb} % Equations
+    \usepackage{textcomp} % defines textquotesingle
+    % Hack from http://tex.stackexchange.com/a/47451/13684:
+    \AtBeginDocument{%
+        \def\PYZsq{\textquotesingle}% Upright quotes in Pygmentized code
+    }
+    \usepackage{upquote} % Upright quotes for verbatim code
+    \usepackage{eurosym} % defines \euro
+    \usepackage[mathletters]{ucs} % Extended unicode (utf-8) support
+    \usepackage{fancyvrb} % verbatim replacement that allows latex
+    \usepackage{grffile} % extends the file name processing of package graphics 
+                         % to support a larger range
+    \makeatletter % fix for old versions of grffile with XeLaTeX
+    \@ifpackagelater{grffile}{2019/11/01}
+    {
+      % Do nothing on new versions
+    }
+    {
+      \def\Gread@@xetex#1{%
+        \IfFileExists{"\Gin@base".bb}%
+        {\Gread@eps{\Gin@base.bb}}%
+        {\Gread@@xetex@aux#1}%
+      }
+    }
+    \makeatother
+    \usepackage[Export]{adjustbox} % Used to constrain images to a maximum size
+    \adjustboxset{max size={0.9\linewidth}{0.9\paperheight}}
+
+    % The hyperref package gives us a pdf with properly built
+    % internal navigation ('pdf bookmarks' for the table of contents,
+    % internal cross-reference links, web links for URLs, etc.)
+    \usepackage{hyperref}
+    % The default LaTeX title has an obnoxious amount of whitespace. By default,
+    % titling removes some of it. It also provides customization options.
+    \usepackage{titling}
+    \usepackage{longtable} % longtable support required by pandoc >1.10
+    \usepackage{booktabs}  % table support for pandoc > 1.12.2
+    \usepackage[inline]{enumitem} % IRkernel/repr support (it uses the enumerate* environment)
+    \usepackage[normalem]{ulem} % ulem is needed to support strikethroughs (\sout)
+                                % normalem makes italics be italics, not underlines
+    \usepackage{mathrsfs}
+    
+
+    
+    % Colors for the hyperref package
+    \definecolor{urlcolor}{rgb}{0,.145,.698}
+    \definecolor{linkcolor}{rgb}{.71,0.21,0.01}
+    \definecolor{citecolor}{rgb}{.12,.54,.11}
+
+    % ANSI colors
+    \definecolor{ansi-black}{HTML}{3E424D}
+    \definecolor{ansi-black-intense}{HTML}{282C36}
+    \definecolor{ansi-red}{HTML}{E75C58}
+    \definecolor{ansi-red-intense}{HTML}{B22B31}
+    \definecolor{ansi-green}{HTML}{00A250}
+    \definecolor{ansi-green-intense}{HTML}{007427}
+    \definecolor{ansi-yellow}{HTML}{DDB62B}
+    \definecolor{ansi-yellow-intense}{HTML}{B27D12}
+    \definecolor{ansi-blue}{HTML}{208FFB}
+    \definecolor{ansi-blue-intense}{HTML}{0065CA}
+    \definecolor{ansi-magenta}{HTML}{D160C4}
+    \definecolor{ansi-magenta-intense}{HTML}{A03196}
+    \definecolor{ansi-cyan}{HTML}{60C6C8}
+    \definecolor{ansi-cyan-intense}{HTML}{258F8F}
+    \definecolor{ansi-white}{HTML}{C5C1B4}
+    \definecolor{ansi-white-intense}{HTML}{A1A6B2}
+    \definecolor{ansi-default-inverse-fg}{HTML}{FFFFFF}
+    \definecolor{ansi-default-inverse-bg}{HTML}{000000}
+
+    % common color for the border for error outputs.
+    \definecolor{outerrorbackground}{HTML}{FFDFDF}
+
+    % commands and environments needed by pandoc snippets
+    % extracted from the output of `pandoc -s`
+    \providecommand{\tightlist}{%
+      \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+    \DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+    % Add ',fontsize=\small' for more characters per line
+    \newenvironment{Shaded}{}{}
+    \newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{{#1}}}}
+    \newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{{#1}}}
+    \newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{{#1}}}}
+    \newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{{#1}}}
+    \newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{{#1}}}}
+    \newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{{#1}}}
+    \newcommand{\RegionMarkerTok}[1]{{#1}}
+    \newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{{#1}}}}
+    \newcommand{\NormalTok}[1]{{#1}}
+    
+    % Additional commands for more recent versions of Pandoc
+    \newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{{#1}}}
+    \newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{{#1}}}
+    \newcommand{\ImportTok}[1]{{#1}}
+    \newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{{#1}}}}
+    \newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{{#1}}}
+    \newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{{#1}}}}
+    \newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{{#1}}}
+    \newcommand{\BuiltInTok}[1]{{#1}}
+    \newcommand{\ExtensionTok}[1]{{#1}}
+    \newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{{#1}}}
+    \newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{{#1}}}
+    \newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    
+    
+    % Define a nice break command that doesn't care if a line doesn't already
+    % exist.
+    \def\br{\hspace*{\fill} \\* }
+    % Math Jax compatibility definitions
+    \def\gt{>}
+    \def\lt{<}
+    \let\Oldtex\TeX
+    \let\Oldlatex\LaTeX
+    \renewcommand{\TeX}{\textrm{\Oldtex}}
+    \renewcommand{\LaTeX}{\textrm{\Oldlatex}}
+    % Document parameters
+    % Document title
+    \title{安慰剂画图}
+    
+    
+    
+    
+    
+% Pygments definitions
+\makeatletter
+\def\PY@reset{\let\PY@it=\relax \let\PY@bf=\relax%
+    \let\PY@ul=\relax \let\PY@tc=\relax%
+    \let\PY@bc=\relax \let\PY@ff=\relax}
+\def\PY@tok#1{\csname PY@tok@#1\endcsname}
+\def\PY@toks#1+{\ifx\relax#1\empty\else%
+    \PY@tok{#1}\expandafter\PY@toks\fi}
+\def\PY@do#1{\PY@bc{\PY@tc{\PY@ul{%
+    \PY@it{\PY@bf{\PY@ff{#1}}}}}}}
+\def\PY#1#2{\PY@reset\PY@toks#1+\relax+\PY@do{#2}}
+
+\@namedef{PY@tok@w}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.73,0.73}{##1}}}
+\@namedef{PY@tok@c}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.25,0.50,0.50}{##1}}}
+\@namedef{PY@tok@cp}{\def\PY@tc##1{\textcolor[rgb]{0.74,0.48,0.00}{##1}}}
+\@namedef{PY@tok@k}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kp}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kt}{\def\PY@tc##1{\textcolor[rgb]{0.69,0.00,0.25}{##1}}}
+\@namedef{PY@tok@o}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@ow}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.67,0.13,1.00}{##1}}}
+\@namedef{PY@tok@nb}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@nf}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@nc}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@nn}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@ne}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.82,0.25,0.23}{##1}}}
+\@namedef{PY@tok@nv}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@no}{\def\PY@tc##1{\textcolor[rgb]{0.53,0.00,0.00}{##1}}}
+\@namedef{PY@tok@nl}{\def\PY@tc##1{\textcolor[rgb]{0.63,0.63,0.00}{##1}}}
+\@namedef{PY@tok@ni}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.60,0.60,0.60}{##1}}}
+\@namedef{PY@tok@na}{\def\PY@tc##1{\textcolor[rgb]{0.49,0.56,0.16}{##1}}}
+\@namedef{PY@tok@nt}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@nd}{\def\PY@tc##1{\textcolor[rgb]{0.67,0.13,1.00}{##1}}}
+\@namedef{PY@tok@s}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sd}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@si}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.73,0.40,0.53}{##1}}}
+\@namedef{PY@tok@se}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.73,0.40,0.13}{##1}}}
+\@namedef{PY@tok@sr}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.40,0.53}{##1}}}
+\@namedef{PY@tok@ss}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@sx}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@m}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@gh}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,0.50}{##1}}}
+\@namedef{PY@tok@gu}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.50,0.00,0.50}{##1}}}
+\@namedef{PY@tok@gd}{\def\PY@tc##1{\textcolor[rgb]{0.63,0.00,0.00}{##1}}}
+\@namedef{PY@tok@gi}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.63,0.00}{##1}}}
+\@namedef{PY@tok@gr}{\def\PY@tc##1{\textcolor[rgb]{1.00,0.00,0.00}{##1}}}
+\@namedef{PY@tok@ge}{\let\PY@it=\textit}
+\@namedef{PY@tok@gs}{\let\PY@bf=\textbf}
+\@namedef{PY@tok@gp}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,0.50}{##1}}}
+\@namedef{PY@tok@go}{\def\PY@tc##1{\textcolor[rgb]{0.53,0.53,0.53}{##1}}}
+\@namedef{PY@tok@gt}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.27,0.87}{##1}}}
+\@namedef{PY@tok@err}{\def\PY@bc##1{{\setlength{\fboxsep}{\string -\fboxrule}\fcolorbox[rgb]{1.00,0.00,0.00}{1,1,1}{\strut ##1}}}}
+\@namedef{PY@tok@kc}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kd}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kn}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kr}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@bp}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@fm}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@vc}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vg}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vi}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vm}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@sa}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sb}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sc}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@dl}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@s2}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sh}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@s1}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@mb}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mf}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mh}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mi}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@il}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mo}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@ch}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.25,0.50,0.50}{##1}}}
+\@namedef{PY@tok@cm}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.25,0.50,0.50}{##1}}}
+\@namedef{PY@tok@cpf}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.25,0.50,0.50}{##1}}}
+\@namedef{PY@tok@c1}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.25,0.50,0.50}{##1}}}
+\@namedef{PY@tok@cs}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.25,0.50,0.50}{##1}}}
+
+\def\PYZbs{\char`\\}
+\def\PYZus{\char`\_}
+\def\PYZob{\char`\{}
+\def\PYZcb{\char`\}}
+\def\PYZca{\char`\^}
+\def\PYZam{\char`\&}
+\def\PYZlt{\char`\<}
+\def\PYZgt{\char`\>}
+\def\PYZsh{\char`\#}
+\def\PYZpc{\char`\%}
+\def\PYZdl{\char`\$}
+\def\PYZhy{\char`\-}
+\def\PYZsq{\char`\'}
+\def\PYZdq{\char`\"}
+\def\PYZti{\char`\~}
+% for compatibility with earlier versions
+\def\PYZat{@}
+\def\PYZlb{[}
+\def\PYZrb{]}
+\makeatother
+
+
+    % For linebreaks inside Verbatim environment from package fancyvrb. 
+    \makeatletter
+        \newbox\Wrappedcontinuationbox 
+        \newbox\Wrappedvisiblespacebox 
+        \newcommand*\Wrappedvisiblespace {\textcolor{red}{\textvisiblespace}} 
+        \newcommand*\Wrappedcontinuationsymbol {\textcolor{red}{\llap{\tiny$\m@th\hookrightarrow$}}} 
+        \newcommand*\Wrappedcontinuationindent {3ex } 
+        \newcommand*\Wrappedafterbreak {\kern\Wrappedcontinuationindent\copy\Wrappedcontinuationbox} 
+        % Take advantage of the already applied Pygments mark-up to insert 
+        % potential linebreaks for TeX processing. 
+        %        {, <, #, %, $, ' and ": go to next line. 
+        %        _, }, ^, &, >, - and ~: stay at end of broken line. 
+        % Use of \textquotesingle for straight quote. 
+        \newcommand*\Wrappedbreaksatspecials {% 
+            \def\PYGZus{\discretionary{\char`\_}{\Wrappedafterbreak}{\char`\_}}% 
+            \def\PYGZob{\discretionary{}{\Wrappedafterbreak\char`\{}{\char`\{}}% 
+            \def\PYGZcb{\discretionary{\char`\}}{\Wrappedafterbreak}{\char`\}}}% 
+            \def\PYGZca{\discretionary{\char`\^}{\Wrappedafterbreak}{\char`\^}}% 
+            \def\PYGZam{\discretionary{\char`\&}{\Wrappedafterbreak}{\char`\&}}% 
+            \def\PYGZlt{\discretionary{}{\Wrappedafterbreak\char`\<}{\char`\<}}% 
+            \def\PYGZgt{\discretionary{\char`\>}{\Wrappedafterbreak}{\char`\>}}% 
+            \def\PYGZsh{\discretionary{}{\Wrappedafterbreak\char`\#}{\char`\#}}% 
+            \def\PYGZpc{\discretionary{}{\Wrappedafterbreak\char`\%}{\char`\%}}% 
+            \def\PYGZdl{\discretionary{}{\Wrappedafterbreak\char`\$}{\char`\$}}% 
+            \def\PYGZhy{\discretionary{\char`\-}{\Wrappedafterbreak}{\char`\-}}% 
+            \def\PYGZsq{\discretionary{}{\Wrappedafterbreak\textquotesingle}{\textquotesingle}}% 
+            \def\PYGZdq{\discretionary{}{\Wrappedafterbreak\char`\"}{\char`\"}}% 
+            \def\PYGZti{\discretionary{\char`\~}{\Wrappedafterbreak}{\char`\~}}% 
+        } 
+        % Some characters . , ; ? ! / are not pygmentized. 
+        % This macro makes them "active" and they will insert potential linebreaks 
+        \newcommand*\Wrappedbreaksatpunct {% 
+            \lccode`\~`\.\lowercase{\def~}{\discretionary{\hbox{\char`\.}}{\Wrappedafterbreak}{\hbox{\char`\.}}}% 
+            \lccode`\~`\,\lowercase{\def~}{\discretionary{\hbox{\char`\,}}{\Wrappedafterbreak}{\hbox{\char`\,}}}% 
+            \lccode`\~`\;\lowercase{\def~}{\discretionary{\hbox{\char`\;}}{\Wrappedafterbreak}{\hbox{\char`\;}}}% 
+            \lccode`\~`\:\lowercase{\def~}{\discretionary{\hbox{\char`\:}}{\Wrappedafterbreak}{\hbox{\char`\:}}}% 
+            \lccode`\~`\?\lowercase{\def~}{\discretionary{\hbox{\char`\?}}{\Wrappedafterbreak}{\hbox{\char`\?}}}% 
+            \lccode`\~`\!\lowercase{\def~}{\discretionary{\hbox{\char`\!}}{\Wrappedafterbreak}{\hbox{\char`\!}}}% 
+            \lccode`\~`\/\lowercase{\def~}{\discretionary{\hbox{\char`\/}}{\Wrappedafterbreak}{\hbox{\char`\/}}}% 
+            \catcode`\.\active
+            \catcode`\,\active 
+            \catcode`\;\active
+            \catcode`\:\active
+            \catcode`\?\active
+            \catcode`\!\active
+            \catcode`\/\active 
+            \lccode`\~`\~ 	
+        }
+    \makeatother
+
+    \let\OriginalVerbatim=\Verbatim
+    \makeatletter
+    \renewcommand{\Verbatim}[1][1]{%
+        %\parskip\z@skip
+        \sbox\Wrappedcontinuationbox {\Wrappedcontinuationsymbol}%
+        \sbox\Wrappedvisiblespacebox {\FV@SetupFont\Wrappedvisiblespace}%
+        \def\FancyVerbFormatLine ##1{\hsize\linewidth
+            \vtop{\raggedright\hyphenpenalty\z@\exhyphenpenalty\z@
+                \doublehyphendemerits\z@\finalhyphendemerits\z@
+                \strut ##1\strut}%
+        }%
+        % If the linebreak is at a space, the latter will be displayed as visible
+        % space at end of first line, and a continuation symbol starts next line.
+        % Stretch/shrink are however usually zero for typewriter font.
+        \def\FV@Space {%
+            \nobreak\hskip\z@ plus\fontdimen3\font minus\fontdimen4\font
+            \discretionary{\copy\Wrappedvisiblespacebox}{\Wrappedafterbreak}
+            {\kern\fontdimen2\font}%
+        }%
+        
+        % Allow breaks at special characters using \PYG... macros.
+        \Wrappedbreaksatspecials
+        % Breaks at punctuation characters . , ; ? ! and / need catcode=\active 	
+        \OriginalVerbatim[#1,codes*=\Wrappedbreaksatpunct]%
+    }
+    \makeatother
+
+    % Exact colors from NB
+    \definecolor{incolor}{HTML}{303F9F}
+    \definecolor{outcolor}{HTML}{D84315}
+    \definecolor{cellborder}{HTML}{CFCFCF}
+    \definecolor{cellbackground}{HTML}{F7F7F7}
+    
+    % prompt
+    \makeatletter
+    \newcommand{\boxspacing}{\kern\kvtcb@left@rule\kern\kvtcb@boxsep}
+    \makeatother
+    \newcommand{\prompt}[4]{
+        {\ttfamily\llap{{\color{#2}[#3]:\hspace{3pt}#4}}\vspace{-\baselineskip}}
+    }
+    
+
+    
+    % Prevent overflowing lines due to hard-to-break entities
+    \sloppy 
+    % Setup hyperref package
+    \hypersetup{
+      breaklinks=true,  % so long urls are correctly broken across lines
+      colorlinks=true,
+      urlcolor=urlcolor,
+      linkcolor=linkcolor,
+      citecolor=citecolor,
+      }
+    % Slightly bigger margins than the latex defaults
+    
+    \geometry{verbose,tmargin=1in,bmargin=1in,lmargin=1in,rmargin=1in}
+    
+    
+
+\begin{document}
+    
+    \maketitle
+    
+    
+
+    
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{5}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{o}{!}pip install numpy statsmodels 
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Requirement already satisfied: numpy in d:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages (1.20.3)
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+WARNING: Ignoring invalid distribution -umpy (d:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages)
+WARNING: Ignoring invalid distribution -umpy (d:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages)
+ERROR: Exception:
+Traceback (most recent call last):
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_internal\textbackslash{}cli\textbackslash{}base\_command.py", line
+173, in \_main
+    status = self.run(options, args)
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_internal\textbackslash{}cli\textbackslash{}req\_command.py", line
+203, in wrapper
+    return func(self, options, args)
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_internal\textbackslash{}commands\textbackslash{}install.py", line
+315, in run
+    requirement\_set = resolver.resolve(
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-
+packages\textbackslash{}pip\textbackslash{}\_internal\textbackslash{}resolution\textbackslash{}resolvelib\textbackslash{}resolver.py", line 94, in resolve
+    result = self.\_result = resolver.resolve(
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_vendor\textbackslash{}resolvelib\textbackslash{}resolvers.py", line
+472, in resolve
+    state = resolution.resolve(requirements, max\_rounds=max\_rounds)
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_vendor\textbackslash{}resolvelib\textbackslash{}resolvers.py", line
+366, in resolve
+    failure\_causes = self.\_attempt\_to\_pin\_criterion(name)
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_vendor\textbackslash{}resolvelib\textbackslash{}resolvers.py", line
+212, in \_attempt\_to\_pin\_criterion
+    criteria = self.\_get\_updated\_criteria(candidate)
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_vendor\textbackslash{}resolvelib\textbackslash{}resolvers.py", line
+203, in \_get\_updated\_criteria
+    self.\_add\_to\_criteria(criteria, requirement, parent=candidate)
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_vendor\textbackslash{}resolvelib\textbackslash{}resolvers.py", line
+172, in \_add\_to\_criteria
+    if not criterion.candidates:
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_vendor\textbackslash{}resolvelib\textbackslash{}structs.py", line
+151, in \_\_bool\_\_
+    return bool(self.\_sequence)
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-
+packages\textbackslash{}pip\textbackslash{}\_internal\textbackslash{}resolution\textbackslash{}resolvelib\textbackslash{}found\_candidates.py", line 140, in
+\_\_bool\_\_
+    return any(self)
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-
+packages\textbackslash{}pip\textbackslash{}\_internal\textbackslash{}resolution\textbackslash{}resolvelib\textbackslash{}found\_candidates.py", line 128, in
+<genexpr>
+    return (c for c in iterator if id(c) not in self.\_incompatible\_ids)
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-
+packages\textbackslash{}pip\textbackslash{}\_internal\textbackslash{}resolution\textbackslash{}resolvelib\textbackslash{}found\_candidates.py", line 29, in
+\_iter\_built
+    for version, func in infos:
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-
+packages\textbackslash{}pip\textbackslash{}\_internal\textbackslash{}resolution\textbackslash{}resolvelib\textbackslash{}factory.py", line 272, in
+iter\_index\_candidate\_infos
+    result = self.\_finder.find\_best\_candidate(
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_internal\textbackslash{}index\textbackslash{}package\_finder.py",
+line 851, in find\_best\_candidate
+    candidates = self.find\_all\_candidates(project\_name)
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_internal\textbackslash{}index\textbackslash{}package\_finder.py",
+line 798, in find\_all\_candidates
+    page\_candidates = list(page\_candidates\_it)
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_internal\textbackslash{}index\textbackslash{}sources.py", line 134,
+in page\_candidates
+    yield from self.\_candidates\_from\_page(self.\_link)
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_internal\textbackslash{}index\textbackslash{}package\_finder.py",
+line 758, in process\_project\_url
+    html\_page = self.\_link\_collector.fetch\_page(project\_url)
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_internal\textbackslash{}index\textbackslash{}collector.py", line
+490, in fetch\_page
+    return \_get\_html\_page(location, session=self.session)
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_internal\textbackslash{}index\textbackslash{}collector.py", line
+400, in \_get\_html\_page
+    resp = \_get\_html\_response(url, session=session)
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_internal\textbackslash{}index\textbackslash{}collector.py", line
+115, in \_get\_html\_response
+    resp = session.get(
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_vendor\textbackslash{}requests\textbackslash{}sessions.py", line
+555, in get
+    return self.request('GET', url, **kwargs)
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_internal\textbackslash{}network\textbackslash{}session.py", line
+454, in request
+    return super().request(method, url, *args, **kwargs)
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_vendor\textbackslash{}requests\textbackslash{}sessions.py", line
+542, in request
+    resp = self.send(prep, **send\_kwargs)
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_vendor\textbackslash{}requests\textbackslash{}sessions.py", line
+655, in send
+    r = adapter.send(request, **kwargs)
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_vendor\textbackslash{}cachecontrol\textbackslash{}adapter.py", line
+53, in send
+    resp = super(CacheControlAdapter, self).send(request, **kw)
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_vendor\textbackslash{}requests\textbackslash{}adapters.py", line
+439, in send
+    resp = conn.urlopen(
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_vendor\textbackslash{}urllib3\textbackslash{}connectionpool.py",
+line 696, in urlopen
+    self.\_prepare\_proxy(conn)
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_vendor\textbackslash{}urllib3\textbackslash{}connectionpool.py",
+line 964, in \_prepare\_proxy
+    conn.connect()
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_vendor\textbackslash{}urllib3\textbackslash{}connection.py", line
+359, in connect
+    conn = self.\_connect\_tls\_proxy(hostname, conn)
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_vendor\textbackslash{}urllib3\textbackslash{}connection.py", line
+500, in \_connect\_tls\_proxy
+    return ssl\_wrap\_socket(
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_vendor\textbackslash{}urllib3\textbackslash{}util\textbackslash{}ssl\_.py", line
+453, in ssl\_wrap\_socket
+    ssl\_sock = \_ssl\_wrap\_socket\_impl(sock, context, tls\_in\_tls)
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pip\textbackslash{}\_vendor\textbackslash{}urllib3\textbackslash{}util\textbackslash{}ssl\_.py", line
+495, in \_ssl\_wrap\_socket\_impl
+    return ssl\_context.wrap\_socket(sock)
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}ssl.py", line 500, in wrap\_socket
+    return self.sslsocket\_class.\_create(
+  File "D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}ssl.py", line 997, in \_create
+    raise ValueError("check\_hostname requires server\_hostname")
+ValueError: check\_hostname requires server\_hostname
+WARNING: Ignoring invalid distribution -umpy (d:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages)
+WARNING: Ignoring invalid distribution -umpy (d:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages)
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+
+Requirement already satisfied: statsmodels in d:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages
+(0.12.2)
+Requirement already satisfied: scipy>=1.1 in d:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages (from
+statsmodels) (1.7.1)
+Requirement already satisfied: pandas>=0.21 in d:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages
+(from statsmodels) (2.2.3)
+Requirement already satisfied: patsy>=0.5 in d:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages (from
+statsmodels) (0.5.2)
+Requirement already satisfied: pytz>=2020.1 in d:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages
+(from pandas>=0.21->statsmodels) (2021.3)
+Requirement already satisfied: tzdata>=2022.7 in d:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages
+(from pandas>=0.21->statsmodels) (2025.1)
+    \end{Verbatim}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{3}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{c+c1}{\PYZsh{} 导入所需数据}
+\PY{k+kn}{import} \PY{n+nn}{pandas} \PY{k}{as} \PY{n+nn}{pd}
+\PY{n}{df} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{read\PYZus{}stata}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{D:/AAAgo/working\PYZus{}data/figures/fig\PYZus{}placebo/anweiji\PYZus{}6box\PYZus{}below0.dta}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}  \PY{c+c1}{\PYZsh{} 读取 Stata 数据文件}
+\PY{n}{data} \PY{o}{=} \PY{n}{df}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{beta}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{o}{.}\PY{n}{dropna}\PY{p}{(}\PY{p}{)}  \PY{c+c1}{\PYZsh{} 提取列并删除缺失值}
+\PY{c+c1}{\PYZsh{} 导入绘图、计算所需包}
+\PY{k+kn}{import} \PY{n+nn}{seaborn} \PY{k}{as} \PY{n+nn}{sns}
+\PY{k+kn}{import} \PY{n+nn}{matplotlib}\PY{n+nn}{.}\PY{n+nn}{pyplot} \PY{k}{as} \PY{n+nn}{plt}
+\PY{k+kn}{import} \PY{n+nn}{numpy} \PY{k}{as} \PY{n+nn}{np}
+\PY{c+c1}{\PYZsh{} 创建画布和子图布局}
+\PY{n}{fig} \PY{o}{=} \PY{n}{plt}\PY{o}{.}\PY{n}{figure}\PY{p}{(}\PY{n}{figsize}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{10}\PY{p}{,} \PY{l+m+mi}{6}\PY{p}{)}\PY{p}{)}
+\PY{c+c1}{\PYZsh{} 使用 gridspec 分割画布：左侧主图（占80\PYZpc{}宽度），右侧断裂区（占20\PYZpc{}宽度）}
+\PY{n}{gs} \PY{o}{=} \PY{n}{fig}\PY{o}{.}\PY{n}{add\PYZus{}gridspec}\PY{p}{(}\PY{l+m+mi}{1}\PY{p}{,} \PY{l+m+mi}{2}\PY{p}{,} \PY{n}{width\PYZus{}ratios}\PY{o}{=}\PY{p}{[}\PY{l+m+mi}{4}\PY{p}{,} \PY{l+m+mi}{1}\PY{p}{]}\PY{p}{,} \PY{n}{wspace}\PY{o}{=}\PY{l+m+mf}{0.05}\PY{p}{)}
+\PY{n}{ax\PYZus{}main} \PY{o}{=} \PY{n}{fig}\PY{o}{.}\PY{n}{add\PYZus{}subplot}\PY{p}{(}\PY{n}{gs}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{p}{)}  \PY{c+c1}{\PYZsh{} 主图}
+\PY{n}{ax\PYZus{}break} \PY{o}{=} \PY{n}{fig}\PY{o}{.}\PY{n}{add\PYZus{}subplot}\PY{p}{(}\PY{n}{gs}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{p}{)}  \PY{c+c1}{\PYZsh{} 断裂区}
+\PY{c+c1}{\PYZsh{} === 第3步：绘制主图（左侧核密度图） ===}
+\PY{n}{sns}\PY{o}{.}\PY{n}{kdeplot}\PY{p}{(}\PY{n}{data}\PY{o}{=}\PY{n}{data}\PY{p}{,} \PY{n}{ax}\PY{o}{=}\PY{n}{ax\PYZus{}main}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{blue}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{lw}\PY{o}{=}\PY{l+m+mi}{2}\PY{p}{)}
+\PY{n}{ax\PYZus{}main}\PY{o}{.}\PY{n}{set\PYZus{}xlim}\PY{p}{(}\PY{o}{\PYZhy{}}\PY{l+m+mf}{0.00005}\PY{p}{,} \PY{l+m+mf}{0.00005}\PY{p}{)}  \PY{c+c1}{\PYZsh{} 设置主图 x 轴范围}
+\PY{n}{ax\PYZus{}main}\PY{o}{.}\PY{n}{set\PYZus{}xticks}\PY{p}{(}\PY{p}{[}\PY{o}{\PYZhy{}}\PY{l+m+mf}{0.00004}\PY{p}{,} \PY{o}{\PYZhy{}}\PY{l+m+mf}{0.00002}\PY{p}{,} \PY{l+m+mi}{0}\PY{p}{,} \PY{l+m+mf}{0.00002}\PY{p}{,} \PY{l+m+mf}{0.00004}\PY{p}{]}\PY{p}{)}
+\PY{n}{ax\PYZus{}main}\PY{o}{.}\PY{n}{set\PYZus{}xticklabels}\PY{p}{(}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}0.00004}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}0.00002}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{0}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{0.00002}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{0.00004}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{p}{,} \PY{n}{fontsize}\PY{o}{=}\PY{l+m+mi}{10}\PY{p}{)}
+\PY{n}{ax\PYZus{}main}\PY{o}{.}\PY{n}{set\PYZus{}xlabel}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Esitimated Coefficient}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{fontsize}\PY{o}{=}\PY{l+m+mi}{12}\PY{p}{)}
+\PY{n}{ax\PYZus{}main}\PY{o}{.}\PY{n}{set\PYZus{}ylabel}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Density}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{fontsize}\PY{o}{=}\PY{l+m+mi}{12}\PY{p}{)}
+\PY{n}{ax\PYZus{}main}\PY{o}{.}\PY{n}{set\PYZus{}title}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Randomization inference for randomizing temperture below 0℃}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{fontsize}\PY{o}{=}\PY{l+m+mi}{14}\PY{p}{)}
+\PY{c+c1}{\PYZsh{} === 第4步：设置断裂区（右侧空白区域） ===}
+\PY{n}{break\PYZus{}min} \PY{o}{=} \PY{l+m+mf}{0.00006}  \PY{c+c1}{\PYZsh{} 实际断裂位置（数据坐标）}
+\PY{n}{break\PYZus{}label} \PY{o}{=} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{0.00878}\PY{l+s+s2}{\PYZdq{}}  \PY{c+c1}{\PYZsh{} 自定义显示的标签文本}
+
+\PY{c+c1}{\PYZsh{} 设置断裂区范围（避免 left == right 的警告）}
+\PY{n}{ax\PYZus{}break}\PY{o}{.}\PY{n}{set\PYZus{}xlim}\PY{p}{(}\PY{n}{break\PYZus{}min} \PY{o}{\PYZhy{}} \PY{l+m+mf}{1e\PYZhy{}10}\PY{p}{,} \PY{n}{break\PYZus{}min} \PY{o}{+} \PY{l+m+mf}{1e\PYZhy{}10}\PY{p}{)}  \PY{c+c1}{\PYZsh{} 微小偏移量}
+\PY{n}{ax\PYZus{}break}\PY{o}{.}\PY{n}{set\PYZus{}xticks}\PY{p}{(}\PY{p}{[}\PY{n}{break\PYZus{}min}\PY{p}{]}\PY{p}{)}
+\PY{n}{ax\PYZus{}break}\PY{o}{.}\PY{n}{set\PYZus{}xticklabels}\PY{p}{(}\PY{p}{[}\PY{n}{break\PYZus{}label}\PY{p}{]}\PY{p}{,} \PY{n}{fontsize}\PY{o}{=}\PY{l+m+mi}{10}\PY{p}{)}  \PY{c+c1}{\PYZsh{} 标签显示为 \PYZdq{}0.0069\PYZdq{}}
+
+\PY{c+c1}{\PYZsh{} 在断裂位置添加垂直虚线（使用数据坐标系）}
+\PY{n}{ax\PYZus{}break}\PY{o}{.}\PY{n}{axvline}\PY{p}{(}\PY{n}{x}\PY{o}{=}\PY{n}{break\PYZus{}min}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{red}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{linestyle}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{\PYZhy{}\PYZhy{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{lw}\PY{o}{=}\PY{l+m+mf}{1.5}\PY{p}{)}
+
+
+\PY{c+c1}{\PYZsh{} 隐藏断裂区左侧边框和 y 轴}
+\PY{n}{ax\PYZus{}break}\PY{o}{.}\PY{n}{spines}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{left}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{o}{.}\PY{n}{set\PYZus{}visible}\PY{p}{(}\PY{k+kc}{False}\PY{p}{)}
+\PY{n}{ax\PYZus{}break}\PY{o}{.}\PY{n}{yaxis}\PY{o}{.}\PY{n}{set\PYZus{}visible}\PY{p}{(}\PY{k+kc}{False}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} === 第5步：添加轴断裂符 ===}
+\PY{c+c1}{\PYZsh{} 隐藏主图右侧边框}
+\PY{n}{ax\PYZus{}main}\PY{o}{.}\PY{n}{spines}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{right}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{o}{.}\PY{n}{set\PYZus{}visible}\PY{p}{(}\PY{k+kc}{False}\PY{p}{)}
+\PY{c+c1}{\PYZsh{} 在主图右侧边缘绘制右斜线（相对坐标 [1, 0] 到 [1, 1]）}
+\PY{n}{ax\PYZus{}main}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{p}{[}\PY{l+m+mf}{0.99}\PY{p}{,} \PY{l+m+mf}{1.01}\PY{p}{]}\PY{p}{,} \PY{p}{[}\PY{l+m+mf}{0.02}\PY{p}{,} \PY{o}{\PYZhy{}}\PY{l+m+mf}{0.02}\PY{p}{]}\PY{p}{,}\PY{n}{color}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{black}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{lw}\PY{o}{=}\PY{l+m+mi}{1}\PY{p}{,} \PY{n}{transform}\PY{o}{=}\PY{n}{ax\PYZus{}main}\PY{o}{.}\PY{n}{transAxes}\PY{p}{,}\PY{n}{clip\PYZus{}on}\PY{o}{=}\PY{k+kc}{False}\PY{p}{)}
+\PY{c+c1}{\PYZsh{} 在断裂区左侧边缘绘制左斜线（相对坐标 [0, 0] 到 [0, 1]）}
+\PY{n}{ax\PYZus{}break}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{p}{[}\PY{o}{\PYZhy{}}\PY{l+m+mf}{0.04}\PY{p}{,} \PY{l+m+mf}{0.04}\PY{p}{]}\PY{p}{,} \PY{p}{[}\PY{l+m+mf}{0.02}\PY{p}{,} \PY{o}{\PYZhy{}}\PY{l+m+mf}{0.02}\PY{p}{]}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{black}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,}\PY{n}{lw}\PY{o}{=}\PY{l+m+mi}{1}\PY{p}{,} \PY{n}{transform}\PY{o}{=}\PY{n}{ax\PYZus{}break}\PY{o}{.}\PY{n}{transAxes}\PY{p}{,} \PY{n}{clip\PYZus{}on}\PY{o}{=}\PY{k+kc}{False}\PY{p}{)}
+\PY{c+c1}{\PYZsh{} 1. 设置断裂符为黑色双斜线}
+\PY{n}{ax\PYZus{}break}\PY{o}{.}\PY{n}{spines}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{bottom}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{o}{.}\PY{n}{set\PYZus{}color}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{black}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}  \PY{c+c1}{\PYZsh{} 轴线颜色}
+\PY{n}{ax\PYZus{}break}\PY{o}{.}\PY{n}{tick\PYZus{}params}\PY{p}{(}\PY{n}{axis}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{x}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{colors}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{black}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}  \PY{c+c1}{\PYZsh{} 刻度颜色}
+
+\PY{c+c1}{\PYZsh{} 2. 防止标签被遮挡}
+\PY{n}{ax\PYZus{}break}\PY{o}{.}\PY{n}{tick\PYZus{}params}\PY{p}{(}\PY{n}{axis}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{x}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{pad}\PY{o}{=}\PY{l+m+mi}{15}\PY{p}{)}  \PY{c+c1}{\PYZsh{} 标签与坐标轴的间距}
+\PY{n}{ax\PYZus{}main}\PY{o}{.}\PY{n}{tick\PYZus{}params}\PY{p}{(}\PY{n}{axis}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{x}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{pad}\PY{o}{=}\PY{l+m+mi}{15}\PY{p}{)}  \PY{c+c1}{\PYZsh{} 标签与坐标轴的间距}
+
+
+\PY{n}{ax\PYZus{}break}\PY{o}{.}\PY{n}{yaxis}\PY{o}{.}\PY{n}{set\PYZus{}visible}\PY{p}{(}\PY{k+kc}{False}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{}隐藏边框}
+\PY{k}{for} \PY{n}{spine} \PY{o+ow}{in} \PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{top}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{right}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{:}
+    \PY{n}{ax\PYZus{}main}\PY{o}{.}\PY{n}{spines}\PY{p}{[}\PY{n}{spine}\PY{p}{]}\PY{o}{.}\PY{n}{set\PYZus{}visible}\PY{p}{(}\PY{k+kc}{False}\PY{p}{)}
+    \PY{n}{ax\PYZus{}break}\PY{o}{.}\PY{n}{spines}\PY{p}{[}\PY{n}{spine}\PY{p}{]}\PY{o}{.}\PY{n}{set\PYZus{}visible}\PY{p}{(}\PY{k+kc}{False}\PY{p}{)}
+
+\PY{n}{plt}\PY{o}{.}\PY{n}{savefig}\PY{p}{(}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{D:}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{AAAgo}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{Result\PYZus{}data}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{placebo\PYZus{}test.png}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}  \PY{c+c1}{\PYZsh{} 文件名}
+    \PY{n}{dpi}\PY{o}{=}\PY{l+m+mi}{300}\PY{p}{,}             \PY{c+c1}{\PYZsh{} 打印级分辨率（≥300dpi适合学术出版）}
+    \PY{n}{bbox\PYZus{}inches}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{tight}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{c+c1}{\PYZsh{} 去除多余白边}
+    \PY{n}{facecolor}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{white}\PY{l+s+s1}{\PYZsq{}}    \PY{c+c1}{\PYZsh{} 设置背景为白色}
+\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} 显示图表（保存后再显示，避免图像被覆盖）}
+\PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}, frame=single, framerule=2mm, rulecolor=\color{outerrorbackground}]
+\textcolor{ansi-red-intense}{\textbf{---------------------------------------------------------------------------}}
+\textcolor{ansi-red-intense}{\textbf{AttributeError}}                            Traceback (most recent call last)
+\textcolor{ansi-green-intense}{\textbf{\textasciitilde{}\textbackslash{}AppData\textbackslash{}Local\textbackslash{}Temp/ipykernel\_22916/2757862989.py}} in \textcolor{ansi-cyan}{<module>}
+\textcolor{ansi-green}{      1} \textcolor{ansi-red-intense}{\textbf{\# 导入所需数据}}
+\textcolor{ansi-green-intense}{\textbf{----> 2}}\textcolor{ansi-yellow-intense}{\textbf{ }}\textcolor{ansi-green-intense}{\textbf{import}} pandas \textcolor{ansi-green-intense}{\textbf{as}} pd
+\textcolor{ansi-green}{      3} df \textcolor{ansi-yellow-intense}{\textbf{=}} pd\textcolor{ansi-yellow-intense}{\textbf{.}}read\_stata\textcolor{ansi-yellow-intense}{\textbf{(}}\textcolor{ansi-blue-intense}{\textbf{"D:/AAAgo/working\_data/figures/fig\_placebo/anweiji\_6box\_below0.dta"}}\textcolor{ansi-yellow-intense}{\textbf{)}}  \textcolor{ansi-red-intense}{\textbf{\# 读取 Stata 数据文件}}
+\textcolor{ansi-green}{      4} data \textcolor{ansi-yellow-intense}{\textbf{=}} df\textcolor{ansi-yellow-intense}{\textbf{[}}\textcolor{ansi-blue-intense}{\textbf{"beta"}}\textcolor{ansi-yellow-intense}{\textbf{]}}\textcolor{ansi-yellow-intense}{\textbf{.}}dropna\textcolor{ansi-yellow-intense}{\textbf{(}}\textcolor{ansi-yellow-intense}{\textbf{)}}  \textcolor{ansi-red-intense}{\textbf{\# 提取列并删除缺失值}}
+\textcolor{ansi-green}{      5} \textcolor{ansi-red-intense}{\textbf{\# 导入绘图、计算所需包}}
+
+\textcolor{ansi-green-intense}{\textbf{D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pandas\textbackslash{}\_\_init\_\_.py}} in \textcolor{ansi-cyan}{<module>}
+\textcolor{ansi-green}{     20} 
+\textcolor{ansi-green}{     21} \textcolor{ansi-red-intense}{\textbf{\# numpy compat}}
+\textcolor{ansi-green-intense}{\textbf{---> 22}}\textcolor{ansi-yellow-intense}{\textbf{ }}\textcolor{ansi-green-intense}{\textbf{from}} pandas\textcolor{ansi-yellow-intense}{\textbf{.}}compat \textcolor{ansi-green-intense}{\textbf{import}} is\_numpy\_dev \textcolor{ansi-green-intense}{\textbf{as}} \_is\_numpy\_dev
+\textcolor{ansi-green}{     23} 
+\textcolor{ansi-green}{     24} \textcolor{ansi-green-intense}{\textbf{try}}\textcolor{ansi-yellow-intense}{\textbf{:}}
+
+\textcolor{ansi-green-intense}{\textbf{D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pandas\textbackslash{}compat\textbackslash{}\_\_init\_\_.py}} in \textcolor{ansi-cyan}{<module>}
+\textcolor{ansi-green}{     12} \textcolor{ansi-green-intense}{\textbf{import}} sys
+\textcolor{ansi-green}{     13} 
+\textcolor{ansi-green-intense}{\textbf{---> 14}}\textcolor{ansi-yellow-intense}{\textbf{ }}\textcolor{ansi-green-intense}{\textbf{from}} pandas\textcolor{ansi-yellow-intense}{\textbf{.}}\_typing \textcolor{ansi-green-intense}{\textbf{import}} F
+\textcolor{ansi-green}{     15} from pandas.compat.numpy import (
+\textcolor{ansi-green}{     16}     is\_numpy\_dev\textcolor{ansi-yellow-intense}{\textbf{,}}
+
+\textcolor{ansi-green-intense}{\textbf{D:\textbackslash{}anaconda\textbackslash{}lib\textbackslash{}site-packages\textbackslash{}pandas\textbackslash{}\_typing.py}} in \textcolor{ansi-cyan}{<module>}
+\textcolor{ansi-green}{     76} \textcolor{ansi-red-intense}{\textbf{\# array-like}}
+\textcolor{ansi-green}{     77} 
+\textcolor{ansi-green-intense}{\textbf{---> 78}}\textcolor{ansi-yellow-intense}{\textbf{ }}ArrayLike \textcolor{ansi-yellow-intense}{\textbf{=}} Union\textcolor{ansi-yellow-intense}{\textbf{[}}\textcolor{ansi-blue-intense}{\textbf{"ExtensionArray"}}\textcolor{ansi-yellow-intense}{\textbf{,}} np\textcolor{ansi-yellow-intense}{\textbf{.}}ndarray\textcolor{ansi-yellow-intense}{\textbf{]}}
+\textcolor{ansi-green}{     79} AnyArrayLike \textcolor{ansi-yellow-intense}{\textbf{=}} Union\textcolor{ansi-yellow-intense}{\textbf{[}}ArrayLike\textcolor{ansi-yellow-intense}{\textbf{,}} \textcolor{ansi-blue-intense}{\textbf{"Index"}}\textcolor{ansi-yellow-intense}{\textbf{,}} \textcolor{ansi-blue-intense}{\textbf{"Series"}}\textcolor{ansi-yellow-intense}{\textbf{]}}
+\textcolor{ansi-green}{     80} 
+
+\textcolor{ansi-red-intense}{\textbf{AttributeError}}: module 'numpy' has no attribute 'ndarray'
+    \end{Verbatim}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{31}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{c+c1}{\PYZsh{} 导入所需数据}
+\PY{k+kn}{import} \PY{n+nn}{pandas} \PY{k}{as} \PY{n+nn}{pd}
+\PY{n}{df} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{read\PYZus{}stata}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{D:/AAAgo/Working\PYZus{}data/figures/fig\PYZus{}placebo/anweiji\PYZus{}6box\PYZus{}above25.dta}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}  \PY{c+c1}{\PYZsh{} 读取 Stata 数据文件}
+\PY{n}{data} \PY{o}{=} \PY{n}{df}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{beta}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{o}{.}\PY{n}{dropna}\PY{p}{(}\PY{p}{)}  \PY{c+c1}{\PYZsh{} 提取列并删除缺失值}
+\PY{c+c1}{\PYZsh{} 导入绘图、计算所需包}
+\PY{k+kn}{import} \PY{n+nn}{seaborn} \PY{k}{as} \PY{n+nn}{sns}
+\PY{k+kn}{import} \PY{n+nn}{matplotlib}\PY{n+nn}{.}\PY{n+nn}{pyplot} \PY{k}{as} \PY{n+nn}{plt}
+\PY{k+kn}{import} \PY{n+nn}{numpy} \PY{k}{as} \PY{n+nn}{np}
+\PY{c+c1}{\PYZsh{} 创建画布和子图布局}
+\PY{n}{fig} \PY{o}{=} \PY{n}{plt}\PY{o}{.}\PY{n}{figure}\PY{p}{(}\PY{n}{figsize}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{10}\PY{p}{,} \PY{l+m+mi}{6}\PY{p}{)}\PY{p}{)}
+\PY{c+c1}{\PYZsh{} 使用 gridspec 分割画布：左侧主图（占80\PYZpc{}宽度），右侧断裂区（占20\PYZpc{}宽度）}
+\PY{n}{gs} \PY{o}{=} \PY{n}{fig}\PY{o}{.}\PY{n}{add\PYZus{}gridspec}\PY{p}{(}\PY{l+m+mi}{1}\PY{p}{,} \PY{l+m+mi}{2}\PY{p}{,} \PY{n}{width\PYZus{}ratios}\PY{o}{=}\PY{p}{[}\PY{l+m+mi}{4}\PY{p}{,} \PY{l+m+mi}{1}\PY{p}{]}\PY{p}{,} \PY{n}{wspace}\PY{o}{=}\PY{l+m+mf}{0.05}\PY{p}{)}
+\PY{n}{ax\PYZus{}main} \PY{o}{=} \PY{n}{fig}\PY{o}{.}\PY{n}{add\PYZus{}subplot}\PY{p}{(}\PY{n}{gs}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{p}{)}  \PY{c+c1}{\PYZsh{} 主图}
+\PY{n}{ax\PYZus{}break} \PY{o}{=} \PY{n}{fig}\PY{o}{.}\PY{n}{add\PYZus{}subplot}\PY{p}{(}\PY{n}{gs}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{p}{)}  \PY{c+c1}{\PYZsh{} 断裂区}
+\PY{c+c1}{\PYZsh{} === 第3步：绘制主图（左侧核密度图） ===}
+\PY{n}{sns}\PY{o}{.}\PY{n}{kdeplot}\PY{p}{(}\PY{n}{data}\PY{o}{=}\PY{n}{data}\PY{p}{,} \PY{n}{ax}\PY{o}{=}\PY{n}{ax\PYZus{}main}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{blue}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{lw}\PY{o}{=}\PY{l+m+mi}{2}\PY{p}{)}
+\PY{n}{ax\PYZus{}main}\PY{o}{.}\PY{n}{set\PYZus{}xlim}\PY{p}{(}\PY{o}{\PYZhy{}}\PY{l+m+mf}{0.00005}\PY{p}{,} \PY{l+m+mf}{0.00005}\PY{p}{)}  \PY{c+c1}{\PYZsh{} 设置主图 x 轴范围}
+\PY{n}{ax\PYZus{}main}\PY{o}{.}\PY{n}{set\PYZus{}xticks}\PY{p}{(}\PY{p}{[}\PY{o}{\PYZhy{}}\PY{l+m+mf}{0.00004}\PY{p}{,} \PY{o}{\PYZhy{}}\PY{l+m+mf}{0.00002}\PY{p}{,} \PY{l+m+mi}{0}\PY{p}{,} \PY{l+m+mf}{0.00002}\PY{p}{,} \PY{l+m+mf}{0.00004}\PY{p}{]}\PY{p}{)}
+\PY{n}{ax\PYZus{}main}\PY{o}{.}\PY{n}{set\PYZus{}xticklabels}\PY{p}{(}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}0.00004}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}0.00002}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{0}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{0.00002}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{0.00004}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{p}{,} \PY{n}{fontsize}\PY{o}{=}\PY{l+m+mi}{10}\PY{p}{)}
+\PY{n}{ax\PYZus{}main}\PY{o}{.}\PY{n}{set\PYZus{}xlabel}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Esitimated Coefficient}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{fontsize}\PY{o}{=}\PY{l+m+mi}{12}\PY{p}{)}
+\PY{n}{ax\PYZus{}main}\PY{o}{.}\PY{n}{set\PYZus{}ylabel}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Density}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{fontsize}\PY{o}{=}\PY{l+m+mi}{12}\PY{p}{)}
+\PY{n}{ax\PYZus{}main}\PY{o}{.}\PY{n}{set\PYZus{}title}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Randomization inference for randomizing temperture above 25℃}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{fontsize}\PY{o}{=}\PY{l+m+mi}{14}\PY{p}{)}
+\PY{c+c1}{\PYZsh{} === 第4步：设置断裂区（右侧空白区域） ===}
+\PY{n}{break\PYZus{}min} \PY{o}{=} \PY{l+m+mf}{0.00008}  \PY{c+c1}{\PYZsh{} 实际断裂位置（数据坐标）}
+\PY{n}{break\PYZus{}label} \PY{o}{=} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{0.00761}\PY{l+s+s2}{\PYZdq{}}  \PY{c+c1}{\PYZsh{} 自定义显示的标签文本}
+
+\PY{c+c1}{\PYZsh{} 设置断裂区范围（避免 left == right 的警告）}
+\PY{n}{ax\PYZus{}break}\PY{o}{.}\PY{n}{set\PYZus{}xlim}\PY{p}{(}\PY{n}{break\PYZus{}min} \PY{o}{\PYZhy{}} \PY{l+m+mf}{1e\PYZhy{}10}\PY{p}{,} \PY{n}{break\PYZus{}min} \PY{o}{+} \PY{l+m+mf}{1e\PYZhy{}10}\PY{p}{)}  \PY{c+c1}{\PYZsh{} 微小偏移量}
+\PY{n}{ax\PYZus{}break}\PY{o}{.}\PY{n}{set\PYZus{}xticks}\PY{p}{(}\PY{p}{[}\PY{n}{break\PYZus{}min}\PY{p}{]}\PY{p}{)}
+\PY{n}{ax\PYZus{}break}\PY{o}{.}\PY{n}{set\PYZus{}xticklabels}\PY{p}{(}\PY{p}{[}\PY{n}{break\PYZus{}label}\PY{p}{]}\PY{p}{,} \PY{n}{fontsize}\PY{o}{=}\PY{l+m+mi}{10}\PY{p}{)}  \PY{c+c1}{\PYZsh{} 标签显示为 \PYZdq{}0.0074\PYZdq{}}
+
+\PY{c+c1}{\PYZsh{} 在断裂位置添加垂直虚线（使用数据坐标系）}
+\PY{n}{ax\PYZus{}break}\PY{o}{.}\PY{n}{axvline}\PY{p}{(}\PY{n}{x}\PY{o}{=}\PY{n}{break\PYZus{}min}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{red}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{linestyle}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{\PYZhy{}\PYZhy{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{lw}\PY{o}{=}\PY{l+m+mf}{1.5}\PY{p}{)}
+
+
+\PY{c+c1}{\PYZsh{} 隐藏断裂区左侧边框和 y 轴}
+\PY{n}{ax\PYZus{}break}\PY{o}{.}\PY{n}{spines}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{left}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{o}{.}\PY{n}{set\PYZus{}visible}\PY{p}{(}\PY{k+kc}{False}\PY{p}{)}
+\PY{n}{ax\PYZus{}break}\PY{o}{.}\PY{n}{yaxis}\PY{o}{.}\PY{n}{set\PYZus{}visible}\PY{p}{(}\PY{k+kc}{False}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} === 第5步：添加轴断裂符 ===}
+\PY{c+c1}{\PYZsh{} 隐藏主图右侧边框}
+\PY{n}{ax\PYZus{}main}\PY{o}{.}\PY{n}{spines}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{right}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{o}{.}\PY{n}{set\PYZus{}visible}\PY{p}{(}\PY{k+kc}{False}\PY{p}{)}
+\PY{c+c1}{\PYZsh{} 在主图右侧边缘绘制右斜线（相对坐标 [1, 0] 到 [1, 1]）}
+\PY{n}{ax\PYZus{}main}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{p}{[}\PY{l+m+mf}{0.99}\PY{p}{,} \PY{l+m+mf}{1.01}\PY{p}{]}\PY{p}{,} \PY{p}{[}\PY{l+m+mf}{0.02}\PY{p}{,} \PY{o}{\PYZhy{}}\PY{l+m+mf}{0.02}\PY{p}{]}\PY{p}{,}\PY{n}{color}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{black}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{lw}\PY{o}{=}\PY{l+m+mi}{1}\PY{p}{,} \PY{n}{transform}\PY{o}{=}\PY{n}{ax\PYZus{}main}\PY{o}{.}\PY{n}{transAxes}\PY{p}{,}\PY{n}{clip\PYZus{}on}\PY{o}{=}\PY{k+kc}{False}\PY{p}{)}
+\PY{c+c1}{\PYZsh{} 在断裂区左侧边缘绘制左斜线（相对坐标 [0, 0] 到 [0, 1]）}
+\PY{n}{ax\PYZus{}break}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{p}{[}\PY{o}{\PYZhy{}}\PY{l+m+mf}{0.04}\PY{p}{,} \PY{l+m+mf}{0.04}\PY{p}{]}\PY{p}{,} \PY{p}{[}\PY{l+m+mf}{0.02}\PY{p}{,} \PY{o}{\PYZhy{}}\PY{l+m+mf}{0.02}\PY{p}{]}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{black}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,}\PY{n}{lw}\PY{o}{=}\PY{l+m+mi}{1}\PY{p}{,} \PY{n}{transform}\PY{o}{=}\PY{n}{ax\PYZus{}break}\PY{o}{.}\PY{n}{transAxes}\PY{p}{,} \PY{n}{clip\PYZus{}on}\PY{o}{=}\PY{k+kc}{False}\PY{p}{)}
+\PY{c+c1}{\PYZsh{} 1. 设置断裂符为黑色双斜线}
+\PY{n}{ax\PYZus{}break}\PY{o}{.}\PY{n}{spines}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{bottom}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{o}{.}\PY{n}{set\PYZus{}color}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{black}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}  \PY{c+c1}{\PYZsh{} 轴线颜色}
+\PY{n}{ax\PYZus{}break}\PY{o}{.}\PY{n}{tick\PYZus{}params}\PY{p}{(}\PY{n}{axis}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{x}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{colors}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{black}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}  \PY{c+c1}{\PYZsh{} 刻度颜色}
+
+\PY{c+c1}{\PYZsh{} 2. 防止标签被遮挡}
+\PY{n}{ax\PYZus{}break}\PY{o}{.}\PY{n}{tick\PYZus{}params}\PY{p}{(}\PY{n}{axis}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{x}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{pad}\PY{o}{=}\PY{l+m+mi}{15}\PY{p}{)}  \PY{c+c1}{\PYZsh{} 标签与坐标轴的间距}
+\PY{n}{ax\PYZus{}main}\PY{o}{.}\PY{n}{tick\PYZus{}params}\PY{p}{(}\PY{n}{axis}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{x}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{pad}\PY{o}{=}\PY{l+m+mi}{15}\PY{p}{)}  \PY{c+c1}{\PYZsh{} 标签与坐标轴的间距}
+
+
+\PY{n}{ax\PYZus{}break}\PY{o}{.}\PY{n}{yaxis}\PY{o}{.}\PY{n}{set\PYZus{}visible}\PY{p}{(}\PY{k+kc}{False}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{}隐藏边框}
+\PY{k}{for} \PY{n}{spine} \PY{o+ow}{in} \PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{top}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{right}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{:}
+    \PY{n}{ax\PYZus{}main}\PY{o}{.}\PY{n}{spines}\PY{p}{[}\PY{n}{spine}\PY{p}{]}\PY{o}{.}\PY{n}{set\PYZus{}visible}\PY{p}{(}\PY{k+kc}{False}\PY{p}{)}
+    \PY{n}{ax\PYZus{}break}\PY{o}{.}\PY{n}{spines}\PY{p}{[}\PY{n}{spine}\PY{p}{]}\PY{o}{.}\PY{n}{set\PYZus{}visible}\PY{p}{(}\PY{k+kc}{False}\PY{p}{)}
+
+\PY{n}{plt}\PY{o}{.}\PY{n}{savefig}\PY{p}{(}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{D:}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{AAAgo}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{Result\PYZus{}data}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{placebo\PYZus{}test\PYZus{}above.png}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}  \PY{c+c1}{\PYZsh{} 文件名}
+    \PY{n}{dpi}\PY{o}{=}\PY{l+m+mi}{300}\PY{p}{,}             \PY{c+c1}{\PYZsh{} 打印级分辨率（≥300dpi适合学术出版）}
+    \PY{n}{bbox\PYZus{}inches}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{tight}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{c+c1}{\PYZsh{} 去除多余白边}
+    \PY{n}{facecolor}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{white}\PY{l+s+s1}{\PYZsq{}}    \PY{c+c1}{\PYZsh{} 设置背景为白色}
+\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} 显示图表（保存后再显示，避免图像被覆盖）}
+\PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{output_2_0.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{ }{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+
+\end{Verbatim}
+\end{tcolorbox}
+
+
+    % Add a bibliography block to the postdoc
+    
+    
+    
+\end{document}

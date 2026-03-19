@@ -1,0 +1,71 @@
+---
+title: "MakeFigure1D"
+author: "Sun Jiayi"
+date: "2025-10-11"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+library(ggplot2)
+library(readxl)
+library(dplyr)
+
+data <- read_excel("C:/Users/86182/Desktop/replication/data/Realincome.xls", sheet = "Sheet1") %>%
+  na.omit()
+
+data$year <- factor(data$year)
+
+x_range <- range(data$realincome_year)
+x_max_adjusted <- min(max(x_range), quantile(data$realincome_year, 0.99)) * 1.2 
+x_breaks <- seq(0, x_max_adjusted, by = 50000)  
+
+p <- ggplot(data, aes(x = realincome_year, fill = year, color = year)) +
+  geom_histogram(
+    bins = 30,
+    alpha = 0.2,  
+    position = "identity",
+    boundary = 0
+  ) +
+  scale_x_continuous(
+    breaks = x_breaks,
+    limits = c(0, x_max_adjusted),  
+    labels = scales::label_number(scale = 1e-3, suffix = "K")  
+  ) +
+  coord_cartesian(ylim = c(0, 2000)) +
+  labs(
+    x = "Annual Real Income (in Thousands)",
+    y = "Frequency"
+  ) +
+  theme_minimal() + 
+  theme(
+    panel.background = element_rect(fill = "white", colour = "black", linewidth = 0.5),
+    legend.position = c(0.90, 0.90),
+    legend.box.background = element_rect(color = "black", linewidth = 0.3),  
+    panel.grid.major = element_blank(),
+    panel.grid.minor = element_blank(),
+    plot.title = element_text(hjust = 0.5, face = "bold"),
+     # 放大坐标轴字号
+    axis.title = element_text(size = 20),  # 坐标轴标题
+    axis.text = element_text(size = 20),                  # 坐标轴刻度标签
+    axis.text.x = element_text(size = 20, angle = 0, hjust = 0.5),  # X轴刻度
+    axis.text.y = element_text(size = 20),                # Y轴刻度
+    # 放大图例字号
+    legend.title = element_text(size = 20),
+    legend.text = element_text(size = 18)
+  )
+
+# 提高分辨率并保存，调整尺寸和质量
+ggsave("Figue1D.png", 
+       plot = p, 
+       width = 10,      # 增加宽度
+       height = 7,      # 增加高度
+       dpi = 600,       # 提高DPI到600（出版质量）
+       bg = "white",
+       units = "in",    # 指定单位为英寸
+       device = "png",
+       type = "cairo")  # 
+
+
+
+```
+```

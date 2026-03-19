@@ -1,0 +1,59 @@
+---
+title: "MakeFigureSI2A"
+author: "Sun Jiayi"
+date: "2025-10-11"
+output: html_document
+---
+```{r}
+#FigureSI2A
+library(ggplot2)
+library(readxl)
+library(dplyr)
+library(scales)
+
+# 1. 读取数据并转换数据类型
+data <- read_excel("C:/Users/86182/Desktop/replication/data/Result.xls", sheet = "Sheet1") %>%
+  mutate(
+    age = as.numeric(as.character(age)),  
+    year = factor(year)
+  ) %>%
+  filter(!is.na(age))  
+
+print(str(data$age))  
+print(summary(data$age))  
+
+age_range <- range(data$age)
+age_max_adjusted <- min(max(age_range), 100) 
+age_breaks <- seq(0, age_max_adjusted, by = 10)
+
+p <- ggplot(data, aes(x = age, fill = year)) +  
+  geom_histogram(
+    binwidth = 5,
+    alpha = 0.3,
+    position = "dodge",
+    color = "white",  
+    boundary = 0
+  ) +
+  scale_x_continuous(
+    breaks = age_breaks,
+    limits = c(0, age_max_adjusted),
+    labels = function(x) paste0(x)  
+  ) +
+  labs(
+    title = "Age Distribution by Survey Year",
+    x = "Age (years)",
+    y = "Count",
+    fill = "Survey Year"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(hjust = 0.5, size = 14, face = "bold"),
+    legend.position = "top",
+    panel.grid.major.x = element_blank()
+  )
+
+ggsave("FigureSI2A.png", plot = p, 
+       width = 8, height = 6, dpi = 300, bg = "white")
+```
+
+
